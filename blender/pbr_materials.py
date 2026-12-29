@@ -511,9 +511,38 @@ def add_locus_marker(index, locus_id, title, anchor_bl, cam_bl, look_bl, mats):
     }
 
 
+def join_meshes_by_material():
+    """Merge every static mesh that shares a material into one object.
+
+    The palaces are built from ~1,500 small primitives (each book is its own
+    box). Shipping them separately costs one WebGL draw call per object, so we
+    collapse them into roughly one mesh per material (~40 draw calls total).
+    """
+    groups = {}
+    for obj in list(bpy.context.scene.objects):
+        if obj.type != 'MESH' or not obj.data.materials:
+            continue
+        mat = obj.data.materials[0]
+        groups.setdefault(mat.name if mat else "_none", []).append(obj)
+
+    before = sum(len(v) for v in groups.values())
+    for name, objs in groups.items():
+        if len(objs) < 2:
+            continue
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.object.join()
+        objs[0].name = f"Merged_{name}"
+    bpy.ops.object.select_all(action='DESELECT')
+    print(f"Joined {before} mesh objects into {len(groups)} material batches")
+
+
 def export_glb(filepath):
-    """Export current scene to optimized glTF Binary (.glb)."""
+    """Export current scene to a Draco-compressed, draw-call-batched .glb."""
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    join_meshes_by_material()
     bpy.ops.export_scene.gltf(
         filepath=filepath,
         export_format='GLB',
@@ -521,6 +550,11 @@ def export_glb(filepath):
         export_apply=True,
         export_materials='EXPORT',
         export_image_format='AUTO',
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
+        export_draco_position_quantization=14,
+        export_draco_normal_quantization=10,
+        export_draco_texcoord_quantization=12,
     )
     size_mb = os.path.getsize(filepath) / (1024 * 1024)
     print(f"Exported {filepath} ({size_mb:.2f} MB)")

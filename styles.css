@@ -1,10 +1,9 @@
 :root {
   --bg-dark: #090c14;
-  --sidebar-top: 78px;
-  --panel-bg: rgba(13, 17, 28, 0.84);
-  --panel-border: rgba(245, 196, 81, 0.22);
+  --panel-bg: rgba(12, 16, 27, 0.88);
+  --panel-border: rgba(245, 196, 81, 0.24);
   --gold: #f5c451;
-  --gold-soft: rgba(245, 196, 81, 0.14);
+  --gold-soft: rgba(245, 196, 81, 0.16);
   --cyan: #38e8ff;
   --emerald: #2ee59d;
   --crimson: #ff4d6d;
@@ -12,18 +11,24 @@
   --text-muted: #98a3ba;
   --radius-lg: 14px;
   --radius-md: 10px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --topbar-h: 52px;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background: var(--bg-dark);
   color: var(--text-main);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -33,83 +38,126 @@ html, body {
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
 }
 
-/* Top Architectural Command Bar */
+/* ============================================================================
+   1. SLEEK SINGLE-ROW FLOATING TOP BAR (COLLAPSIBLE FOR 100% ROOM VIEW)
+   ============================================================================ */
 .topbar {
   position: fixed;
-  top: 12px;
-  left: 14px;
-  right: 14px;
-  z-index: 20;
+  top: calc(10px + var(--safe-top));
+  left: 12px;
+  right: 12px;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: 8px;
+  min-height: var(--topbar-h);
+  padding: 7px 12px;
   background: var(--panel-bg);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+  border-radius: 13px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+body.immersive-room .topbar {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topbar-left, .topbar-center, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  margin-right: 4px;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: linear-gradient(135deg, #f5c451, #b87c18);
   color: #0b0e17;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 14px;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.palace-tabs, .mode-tabs, .top-actions {
+.palace-tabs, .mode-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Compact mobile selects (hidden on wide desktop, shown on compact/mobile) */
+.compact-select {
+  display: none;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gold);
+  border: 1px solid rgba(245, 196, 81, 0.38);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  max-width: 145px;
 }
 
 .tab-btn, .action-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.055);
   color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 10px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.16s ease;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .tab-btn:hover, .action-btn:hover {
-  background: rgba(245, 196, 81, 0.14);
+  background: rgba(245, 196, 81, 0.15);
   border-color: rgba(245, 196, 81, 0.45);
 }
 
-.tab-btn.active {
-  background: linear-gradient(135deg, rgba(245, 196, 81, 0.25), rgba(245, 196, 81, 0.1));
+.tab-btn.active, .action-btn.active {
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.26), rgba(245, 196, 81, 0.1));
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -118,74 +166,149 @@ html, body {
   background: var(--gold);
   color: #0b0e17;
   border-color: var(--gold);
+  font-weight: 700;
 }
 
 .action-btn.primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
+}
+
+.action-btn.danger {
+  background: rgba(255, 77, 109, 0.14);
+  border-color: rgba(255, 77, 109, 0.4);
+  color: #ff7a93;
+}
+
+.badge-count {
+  background: rgba(245, 196, 81, 0.22);
+  color: var(--gold);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
 }
 
 .cloud-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
-  background: rgba(46, 229, 157, 0.12);
-  border: 1px solid rgba(46, 229, 157, 0.35);
+  white-space: nowrap;
+  background: rgba(46, 229, 157, 0.13);
+  border: 1px solid rgba(46, 229, 157, 0.38);
   color: var(--emerald);
 }
 
-/* Left Loci Route Navigator */
+/* Tiny Floating Restore HUD Pill when in 100% Immersive Room Mode */
+.restore-hud-pill {
+  position: fixed;
+  top: calc(12px + var(--safe-top));
+  right: 12px;
+  z-index: 35;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(12, 16, 27, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body.immersive-room .restore-hud-pill {
+  display: inline-flex;
+}
+
+/* ============================================================================
+   2. COLLAPSIBLE LEFT DRAWER (LOCI ROUTE & DECKS — AUTO-HIDES ON FINALIZE!)
+   ============================================================================ */
 .left-sidebar {
   position: fixed;
-  top: var(--sidebar-top);
-  left: 14px;
-  bottom: 14px;
-  width: 288px;
-  z-index: 15;
+  top: calc(72px + var(--safe-top));
+  left: 12px;
+  bottom: calc(14px + var(--safe-bottom));
+  width: 284px;
+  z-index: 25;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 13px;
   background: var(--panel-bg);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-.deck-bar {
+.left-sidebar.closed,
+body.immersive-room .left-sidebar {
+  transform: translateX(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drawer-top {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.deck-bar label {
+.drawer-kicker {
   font-size: 10.5px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--gold);
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-close-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.icon-close-btn:hover {
+  color: var(--text-main);
+  border-color: var(--gold);
 }
 
 .select-input, .text-input, .textarea-input {
   width: 100%;
-  background: rgba(6, 9, 16, 0.78);
+  background: rgba(6, 9, 16, 0.82);
   color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   padding: 8px 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-family: inherit;
 }
 
 .textarea-input {
   resize: vertical;
-  min-height: 62px;
+  min-height: 58px;
 }
 
 .stats-strip {
@@ -198,18 +321,18 @@ html, body {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 8px;
-  padding: 6px 8px;
+  padding: 6px;
   text-align: center;
 }
 
 .stat-val {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--gold);
 }
 
 .stat-lbl {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--text-muted);
 }
 
@@ -219,7 +342,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding-right: 3px;
+  padding-right: 2px;
 }
 
 .locus-row {
@@ -228,14 +351,14 @@ html, body {
   gap: 9px;
   padding: 8px 9px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.14s ease;
 }
 
 .locus-row:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .locus-row.selected {
@@ -261,7 +384,7 @@ html, body {
 }
 
 .locus-concept {
-  font-size: 12.2px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -276,35 +399,81 @@ html, body {
   text-overflow: ellipsis;
 }
 
-/* Right Training / Encoding Studio Panel */
+/* ============================================================================
+   3. RIGHT STUDIO DRAWER / MOBILE BOTTOM SHEET (AUTO-CLOSES ON FINALIZE!)
+   ============================================================================ */
 .right-panel {
   position: fixed;
-  top: var(--sidebar-top);
-  right: 14px;
-  width: 356px;
-  max-height: calc(100vh - var(--sidebar-top) - 14px);
+  top: calc(72px + var(--safe-top));
+  right: 12px;
+  width: 348px;
+  max-height: calc(100dvh - 88px - var(--safe-top) - var(--safe-bottom));
   overflow-y: auto;
-  z-index: 15;
-  padding: 15px;
+  z-index: 25;
+  padding: 14px;
   background: var(--panel-bg);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.52);
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.right-panel.closed,
+body.immersive-room .right-panel {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Compact Floating Banner for Route Drill / Tour / Loading (zero room overlap!) */
+.floating-banner {
+  position: fixed;
+  top: calc(72px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(12, 16, 27, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  font-size: 12.5px;
+  max-width: calc(100vw - 24px);
+}
+
+.floating-banner.visible {
+  display: inline-flex;
+}
+
+.sheet-handle {
+  display: none;
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  margin: -4px auto 2px;
 }
 
 .panel-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  padding-bottom: 9px;
+  padding-bottom: 8px;
 }
 
 .panel-kicker {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -312,7 +481,7 @@ html, body {
 }
 
 .panel-title {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   margin-top: 2px;
 }
@@ -320,11 +489,11 @@ html, body {
 .sensory-box {
   background: rgba(245, 196, 81, 0.08);
   border-left: 3px solid var(--gold);
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 6px;
   font-size: 11.5px;
   color: #e6dcc6;
-  line-height: 1.4;
+  line-height: 1.38;
 }
 
 .field-group {
@@ -362,7 +531,7 @@ html, body {
   border-radius: 7px;
   font-size: 10.5px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
   color: var(--text-main);
@@ -375,7 +544,6 @@ html, body {
   font-weight: 700;
 }
 
-/* Active Recall SRS Grading Buttons */
 .srs-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -397,23 +565,36 @@ html, body {
 .srs-good  { background: #38e8ff; }
 .srs-easy  { background: #2ee59d; }
 
-/* Minimap & Bottom HUD */
+/* ============================================================================
+   4. SPATIAL RADAR MINIMAP, BOTTOM ROOM PILL & MOBILE VIRTUAL THUMBSTICK
+   ============================================================================ */
 .minimap-wrap {
   position: fixed;
-  bottom: 14px;
-  left: 316px;
-  z-index: 14;
+  bottom: calc(14px + var(--safe-bottom));
+  left: 14px;
+  z-index: 16;
   border: 1px solid var(--panel-border);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+body.left-drawer-open .minimap-wrap {
+  left: 308px;
+}
+
+.minimap-wrap.hidden,
+body.immersive-room .minimap-wrap {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .minimap-label {
   position: absolute;
   top: 5px;
   left: 8px;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--gold);
@@ -421,18 +602,75 @@ html, body {
   pointer-events: none;
 }
 
-.hud-hint {
-  position: fixed;
-  bottom: 14px;
-  left: 510px;
-  z-index: 14;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(11, 14, 23, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 11.5px;
+.minimap-close {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  background: none;
+  border: none;
   color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.room-prompt-pill {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(11, 14, 23, 0.78);
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  font-size: 11.5px;
+  color: #d6deef;
   backdrop-filter: blur(10px);
+  white-space: nowrap;
+  max-width: calc(100vw - 28px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+body.immersive-room .room-prompt-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile On-Screen Analog Virtual Thumbstick (shown in Touch Walk mode) */
+.touch-joystick {
+  position: fixed;
+  bottom: calc(26px + var(--safe-bottom));
+  left: 24px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: rgba(12, 16, 27, 0.55);
+  border: 2px solid rgba(245, 196, 81, 0.48);
+  backdrop-filter: blur(8px);
+  z-index: 28;
+  display: none;
+  touch-action: none;
+}
+
+.touch-joystick.active {
+  display: block;
+}
+
+.touch-joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe299, #d99b26);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
 
 .crosshair {
@@ -449,7 +687,9 @@ html, body {
   display: none;
 }
 
-/* Modal Overlay (Cloud Storage & Bulk Deck Importer) */
+/* ============================================================================
+   5. MODALS & TOASTS
+   ============================================================================ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -459,7 +699,7 @@ html, body {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .modal-backdrop.open {
@@ -468,16 +708,16 @@ html, body {
 
 .modal-card {
   width: 100%;
-  max-width: 540px;
-  max-height: 88vh;
+  max-width: 520px;
+  max-height: 86dvh;
   overflow-y: auto;
   background: #101522;
   border: 1px solid var(--panel-border);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 12px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
 
@@ -494,17 +734,117 @@ html, body {
 
 .toast {
   position: fixed;
-  top: 76px;
+  top: calc(70px + var(--safe-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 60;
-  background: rgba(15, 20, 34, 0.95);
+  background: rgba(15, 20, 34, 0.96);
   border: 1px solid var(--gold);
   color: var(--text-main);
-  padding: 9px 18px;
+  padding: 8px 16px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   display: none;
+  max-width: calc(100vw - 28px);
+  text-align: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================================
+   6. RESPONSIVE TABLET & MOBILE BREAKPOINTS (TRUE TOUCH / BOTTOM-SHEET UX)
+   ============================================================================ */
+@media (max-width: 1180px) {
+  .brand-text {
+    display: none;
+  }
+  .palace-tabs, .mode-tabs {
+    display: none;
+  }
+  .compact-select {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    top: calc(8px + var(--safe-top));
+    left: 8px;
+    right: 8px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .compact-select {
+    max-width: 118px;
+    font-size: 11.5px;
+    padding: 6px 6px;
+  }
+
+  .tab-btn, .action-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .hide-mobile-text {
+    display: none;
+  }
+
+  /* Left drawer becomes smooth slide-over mobile drawer */
+  .left-sidebar {
+    top: calc(64px + var(--safe-top));
+    left: 8px;
+    bottom: calc(10px + var(--safe-bottom));
+    width: min(300px, calc(100vw - 16px));
+    z-index: 32;
+  }
+
+  /* Right panel becomes sleek half-screen Mobile Bottom Sheet so 3D locus stays visible above! */
+  .right-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + var(--safe-bottom));
+    width: auto;
+    max-height: 54dvh;
+    border-radius: 18px;
+    padding: 12px 14px calc(12px + var(--safe-bottom));
+    z-index: 31;
+  }
+
+  .right-panel.closed,
+  body.immersive-room .right-panel {
+    transform: translateY(calc(100% + 28px));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sheet-handle {
+    display: block;
+  }
+
+  /* Prevent iOS Safari zoom-on-focus by using 16px inputs on mobile */
+  .select-input, .text-input, .textarea-input {
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+
+  .minimap-wrap {
+    bottom: auto;
+    top: calc(66px + var(--safe-top));
+    left: auto !important;
+    right: 8px;
+    transform: scale(0.78);
+    transform-origin: top right;
+  }
+
+  .room-prompt-pill {
+    bottom: calc(12px + var(--safe-bottom));
+    font-size: 11px;
+    padding: 7px 12px;
+  }
 }

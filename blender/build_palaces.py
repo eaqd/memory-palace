@@ -1,4 +1,4 @@
-"""
+﻿"""
 Headless Blender 5.2 Architectural Memory Palace Builder
 Generates 3 realistic PBR .glb scenes + palaces_manifest.json:
   1. library.glb   - The Athenaeum Grand Library (12 ordered loci)
@@ -32,6 +32,15 @@ from pbr_materials import (
 
 OUT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "assets", "models"))
 MANIFEST_PATH = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "assets", "palaces_manifest.json"))
+
+# Models are served from the Supabase Storage CDN. Bump MODEL_VERSION whenever the
+# geometry changes so browsers and the CDN never serve a stale cached copy.
+MODEL_VERSION = "v2"
+MODEL_BASE_URL = "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models"
+
+
+def model_url(palace_id):
+    return f"{MODEL_BASE_URL}/{palace_id}.{MODEL_VERSION}.glb"
 
 
 # ==============================================================================
@@ -291,7 +300,7 @@ def build_library(mats):
         "name": "The Athenaeum Library",
         "subtitle": "Classical Vaulted Scholar's Hall",
         "era": "19th-Century Neoclassical",
-        "glb": "assets/models/library.glb",
+        "glb": model_url("library"),
         "bounds": {"minX": -8.1, "maxX": 8.1, "minZ": -6.1, "maxZ": 6.1},
         "spawn": {"pos": [0.0, 1.65, 4.8], "lookAt": [0.0, 1.5, 0.0]},
         "lighting": {
@@ -518,8 +527,8 @@ def build_courtyard(mats):
         "id": "courtyard",
         "name": "Villa Simonides",
         "subtitle": "Roman Sunlit Peristyle Courtyard",
-        "era": "Classical Antiquity (500 BCE – 79 CE)",
-        "glb": "assets/models/courtyard.glb",
+        "era": "Classical Antiquity (500 BCE â€“ 79 CE)",
+        "glb": model_url("courtyard"),
         "bounds": {"minX": -8.9, "maxX": 8.9, "minZ": -6.9, "maxZ": 6.9},
         "spawn": {"pos": [0.0, 1.65, 5.5], "lookAt": [0.0, 1.4, 0.0]},
         "lighting": {
@@ -657,7 +666,7 @@ def build_penthouse(mats):
         "sensoryCue": "Polished brass refractor aimed directly at glittering twilight skyscrapers",
     })
 
-    # LOCUS 7: Bouclé Sectional Sofa & Travertine Coffee Table
+    # LOCUS 7: BouclÃ© Sectional Sofa & Travertine Coffee Table
     p7 = (4.2, 4.1, 0)
     add_box("P7_Rug", (4.2, 3.4, 0.02), (p7[0], p7[1], 0.01), mats["rug"], uv_size=3.4)
     add_box("P7_SofaMain", (2.8, 0.98, 0.42), (p7[0], p7[1] + 0.95, 0.22), mats["boucle_cream"])
@@ -665,9 +674,9 @@ def build_penthouse(mats):
     add_box("P7_Chaise", (0.98, 1.85, 0.42), (p7[0] - 0.91, p7[1] + 0.05, 0.22), mats["boucle_cream"])
     add_cyl("P7_CoffeeTable", 0.62, 0.34, (p7[0] + 0.35, p7[1] - 0.10, 0.18), mats["travertine"], vertices=28)
     loci.append({
-        **add_locus_marker(7, "boucle_lounge", "Bouclé Lounge & Travertine Drum", (p7[0] + 0.3, p7[1], 0.65), (2.4, 1.8, 1.60), (p7[0] + 0.2, p7[1] + 0.3, 0.50), mats),
+        **add_locus_marker(7, "boucle_lounge", "BouclÃ© Lounge & Travertine Drum", (p7[0] + 0.3, p7[1], 0.65), (2.4, 1.8, 1.60), (p7[0] + 0.2, p7[1] + 0.3, 0.50), mats),
         "zone": "North-East Skyline Lounge",
-        "sensoryCue": "Textured cream bouclé cushions curving around a low porous travertine drum",
+        "sensoryCue": "Textured cream bouclÃ© cushions curving around a low porous travertine drum",
     })
 
     # LOCUS 8: Suspended Matte-Black Linear Hearth
@@ -747,7 +756,7 @@ def build_penthouse(mats):
         "name": "Skyline Penthouse",
         "subtitle": "Modern Twilight Architectural Loft",
         "era": "21st-Century Minimalist Gallery",
-        "glb": "assets/models/penthouse.glb",
+        "glb": model_url("penthouse"),
         "bounds": {"minX": -8.1, "maxX": 8.1, "minZ": -6.1, "maxZ": 6.1},
         "spawn": {"pos": [0.0, 1.65, 4.8], "lookAt": [0.0, 1.5, -1.0]},
         "lighting": {

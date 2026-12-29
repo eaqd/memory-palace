@@ -6,7 +6,7 @@
       "name": "The Athenaeum Library",
       "subtitle": "Classical Vaulted Scholar's Hall",
       "era": "19th-Century Neoclassical",
-      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/library.glb",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/library.v2.glb",
       "bounds": {
         "minX": -8.1,
         "maxX": 8.1,
@@ -353,8 +353,8 @@
       "id": "courtyard",
       "name": "Villa Simonides",
       "subtitle": "Roman Sunlit Peristyle Courtyard",
-      "era": "Classical Antiquity (500 BCE \u2013 79 CE)",
-      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/courtyard.glb",
+      "era": "Classical Antiquity (500 BCE \u00e2\u20ac\u201c 79 CE)",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/courtyard.v2.glb",
       "bounds": {
         "minX": -8.9,
         "maxX": 8.9,
@@ -682,7 +682,7 @@
       "name": "Skyline Penthouse",
       "subtitle": "Modern Twilight Architectural Loft",
       "era": "21st-Century Minimalist Gallery",
-      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/penthouse.glb",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/penthouse.v2.glb",
       "bounds": {
         "minX": -8.1,
         "maxX": 8.1,
@@ -894,7 +894,7 @@
         {
           "index": 7,
           "id": "boucle_lounge",
-          "title": "Boucl\u00e9 Lounge & Travertine Drum",
+          "title": "Boucl\u00c3\u00a9 Lounge & Travertine Drum",
           "position": [
             4.5,
             0.65,
@@ -911,7 +911,7 @@
             -4.4
           ],
           "zone": "North-East Skyline Lounge",
-          "sensoryCue": "Textured cream boucl\u00e9 cushions curving around a low porous travertine drum"
+          "sensoryCue": "Textured cream boucl\u00c3\u00a9 cushions curving around a low porous travertine drum"
         },
         {
           "index": 8,

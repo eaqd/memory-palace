@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architectura Memoriae — 3D Blender + Three.js Memory Palaces & Loci Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Architectura Memoriae — 3D Memory Palaces &amp; Method of Loci Trainer</title>
   <link rel="stylesheet" href="styles.css" />
   <!-- Zero local node_modules: CDN ES Module Import Map for Three.js 0.170.0 -->
   <script type="importmap">
@@ -16,54 +16,78 @@
   </script>
 </head>
 <body>
-  <!-- 3D Three.js WebGL PBR Canvas -->
+  <!-- Full-Screen 3D Three.js WebGL PBR Canvas -->
   <div id="viewport"></div>
   <div class="crosshair" id="crosshair"></div>
   <div class="toast" id="toast"></div>
 
-  <!-- Top Architectural Command Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">🏛</div>
-      <div>
-        <div class="brand-title">Architectura Memoriae</div>
-        <div class="brand-sub" id="brand-sub">Loading Blender PBR Memory Palace...</div>
+  <!-- Tiny Floating Pill to Restore Controls in 100% Immersive Room Mode -->
+  <button class="restore-hud-pill" id="btn-restore-hud">🏛 Show Controls (H)</button>
+
+  <!-- Sleek Single-Row Floating Command Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="action-btn" id="btn-toggle-loci" title="Open Loci &amp; Decks Drawer">
+        ☰ <span class="hide-mobile-text">Loci</span> <span class="badge-count" id="nav-mastery-badge">0/12</span>
+      </button>
+
+      <div class="brand">
+        <div class="brand-mark">🏛</div>
+        <div class="brand-text">
+          <div class="brand-title">Architectura Memoriae</div>
+          <div class="brand-sub" id="brand-sub">Streaming 3D Palace...</div>
+        </div>
       </div>
+
+      <!-- Desktop Palace Tabs + Compact Mobile/Tablet Palace Select -->
+      <nav class="palace-tabs" id="palace-tabs"></nav>
+      <select class="compact-select" id="palace-select-compact" aria-label="Select Palace"></select>
     </div>
 
-    <!-- 3 Blender Palaces Switcher -->
-    <nav class="palace-tabs" id="palace-tabs"></nav>
+    <div class="topbar-center">
+      <!-- Desktop Mode Tabs + Compact Mobile/Tablet Mode Select -->
+      <nav class="mode-tabs">
+        <button class="tab-btn active" data-mode="encode">Encode</button>
+        <button class="tab-btn" data-mode="route_drill">Route Drill</button>
+        <button class="tab-btn" data-mode="recall">Recall (SM-2)</button>
+        <button class="tab-btn" data-mode="speed_athlete">Athlete</button>
+      </nav>
+      <select class="compact-select" id="mode-select-compact" aria-label="Select Training Mode">
+        <option value="encode">1. Encode</option>
+        <option value="route_drill">2. Route Drill</option>
+        <option value="recall">3. Recall (SM-2)</option>
+        <option value="speed_athlete">4. Athlete</option>
+      </select>
+    </div>
 
-    <!-- Method of Loci Cognitive Training Modes -->
-    <nav class="mode-tabs">
-      <button class="tab-btn active" data-mode="encode">1. Explore &amp; Encode</button>
-      <button class="tab-btn" data-mode="route_drill">2. Route Drill</button>
-      <button class="tab-btn" data-mode="recall">3. Active Recall (SM-2)</button>
-      <button class="tab-btn" data-mode="speed_athlete">4. Speed Athlete</button>
-    </nav>
-
-    <!-- Navigation & Free Online Cloud Storage -->
-    <div class="top-actions">
-      <button class="action-btn" id="btn-tour">▶ Auto-Walk</button>
-      <button class="action-btn" id="btn-fp">🚶 Walk (F)</button>
-      <button class="action-btn" id="btn-add-locus">+ Locus Pin</button>
-      <button class="cloud-pill" id="btn-cloud">✓ SUPABASE Cloud Synced</button>
+    <div class="topbar-right">
+      <button class="action-btn" id="btn-tour" title="Guided Auto-Walk Tour">▶ <span class="hide-mobile-text">Tour</span></button>
+      <button class="action-btn" id="btn-fp" title="First-Person Walk (F)">🚶 <span class="hide-mobile-text">Walk</span></button>
+      <button class="action-btn" id="btn-add-locus" title="Drop Custom 3D Locus Pin">+<span class="hide-mobile-text">Pin</span></button>
+      <button class="action-btn" id="btn-toggle-map" title="Toggle Spatial Radar">🗺</button>
+      <button class="action-btn" id="btn-immersive" title="100% Full Room View (H)">👁</button>
+      <button class="cloud-pill" id="btn-cloud" title="Cloud Sync Settings">✓ <span class="hide-mobile-text" id="cloud-lbl">Synced</span></button>
     </div>
   </header>
 
-  <!-- Left Loci Route & Spaced Repetition Sidebar -->
-  <aside class="left-sidebar">
-    <div class="deck-bar">
-      <label id="active-deck-title">Active Memory Deck</label>
-      <select class="select-input" id="deck-select">
-        <option value="">Switch or Import Study Deck...</option>
-        <option value="neuroscience">🧠 Neuroscience of Memory (12 Loci)</option>
-        <option value="rhetoric_roman">🏛 Cicero's Oratory &amp; PAO (12 Loci)</option>
-        <option value="trading_discipline">📈 Price Action &amp; Risk Protocol (12 Loci)</option>
-        <option value="__import__">📋 Paste / Bulk-Import Custom List...</option>
-        <option value="__blank__">✨ Clear Palace for Custom Encoding</option>
-      </select>
+  <!-- Non-Intrusive Top Floating Pill (used for Route Drill & Streaming status without blocking room!) -->
+  <div class="floating-banner" id="floating-banner"></div>
+
+  <!-- Collapsible Left Loci & Deck Drawer (Starts Closed so Room is Unobstructed; Auto-Closes on Finalize!) -->
+  <aside class="left-sidebar closed" id="left-drawer">
+    <div class="drawer-top">
+      <span class="drawer-kicker" id="active-deck-title">Active Memory Deck</span>
+      <button class="icon-close-btn" id="btn-close-left" title="Hide Drawer">✕</button>
     </div>
+
+    <select class="select-input" id="deck-select">
+      <option value="">Load or Import Study Deck...</option>
+      <option value="neuroscience">🧠 Neuroscience of Memory (12 Loci)</option>
+      <option value="rhetoric_roman">🏛 Cicero's Oratory &amp; PAO (12 Loci)</option>
+      <option value="trading_discipline">📈 Price Action &amp; Risk Protocol (12 Loci)</option>
+      <option value="__import__">📋 Paste / Bulk-Import Custom List...</option>
+      <option value="__blank__">✨ Clear Palace for Custom Encoding</option>
+    </select>
 
     <div class="stats-strip">
       <div class="stat-card">
@@ -83,17 +107,24 @@
     <div class="loci-list" id="loci-list"></div>
   </aside>
 
-  <!-- Right Method of Loci Studio / Recall Arena -->
-  <section class="right-panel" id="right-panel"></section>
+  <!-- Collapsible Right Studio / Mobile Bottom Sheet (Auto-Closes When Finalized or Tapping Room!) -->
+  <section class="right-panel closed" id="right-panel"></section>
 
-  <!-- Live 2D Architectural Route Minimap -->
-  <div class="minimap-wrap">
-    <div class="minimap-label">Spatial Radar</div>
-    <canvas id="minimap" width="180" height="140"></canvas>
+  <!-- Live 2D Architectural Spatial Radar -->
+  <div class="minimap-wrap" id="minimap-wrap">
+    <div class="minimap-label">Radar</div>
+    <button class="minimap-close" id="btn-close-map" title="Hide Radar">✕</button>
+    <canvas id="minimap" width="168" height="130"></canvas>
   </div>
 
-  <div class="hud-hint">
-    <strong>Controls:</strong> Drag to Orbit • Scroll to Zoom • Click any 3D Locus to Fly • <strong>WASD / Arrows</strong> to Move • <strong>F</strong> First-Person Walk
+  <!-- Mobile On-Screen Virtual Thumbstick (Appears automatically in Mobile Walk Mode) -->
+  <div class="touch-joystick" id="touch-joystick">
+    <div class="touch-joystick-knob" id="touch-joystick-knob"></div>
+  </div>
+
+  <!-- Subtle Bottom Room Prompt Pill -->
+  <div class="room-prompt-pill" id="room-prompt-pill">
+    Tap any 3D Locus to encode • Double-tap floor to glide • Tap <strong>☰</strong> for Decks
   </div>
 
   <!-- Free Online Cloud Storage Sync Modal -->
@@ -101,14 +132,14 @@
     <div class="modal-card">
       <div class="panel-header">
         <div>
-          <div class="panel-kicker">Zero Local Disk Bloat • Multi-Device Persistence</div>
-          <div class="panel-title">Free Online Cloud Storage Sync</div>
+          <div class="panel-kicker">Multi-Device Sync • Zero Local Bloat</div>
+          <div class="panel-title">Free Online Cloud Storage</div>
         </div>
-        <button class="action-btn" id="btn-close-cloud">✕</button>
+        <button class="icon-close-btn" id="btn-close-cloud">✕</button>
       </div>
 
       <div class="field-group">
-        <label>Select Free Online Storage Provider</label>
+        <label>Online Storage Provider</label>
         <select class="select-input" id="cloud-provider">
           <option value="supabase">Supabase Free Tier — Connected (fnmqnwarwggcmxdxodku)</option>
           <option value="gist">GitHub Gist — Free Private Cloud JSON Storage</option>
@@ -116,17 +147,17 @@
         </select>
       </div>
 
-      <!-- GitHub Gist Free Private Cloud Fields -->
+      <!-- GitHub Gist Fields -->
       <div id="gist-fields" style="display:none;flex-direction:column;gap:10px;">
         <div class="sensory-box">
-          Stores all 3 palaces, custom 3D loci pins, mnemonics, and SM-2 schedules in a <strong>private GitHub Gist</strong> on your GitHub account (100% free, versioned, zero server needed).
+          Stores all palaces, custom 3D pins, mnemonics, and SM-2 schedules in a <strong>private GitHub Gist</strong>.
         </div>
         <div class="field-group">
-          <label>GitHub Personal Access Token (with <code>gist</code> scope)</label>
+          <label>GitHub Personal Access Token (<code>gist</code> scope)</label>
           <input type="password" class="text-input" id="gh-token" placeholder="ghp_... or github_pat_..." />
         </div>
         <div class="field-group">
-          <label>Existing Gist ID (leave blank to auto-create private Gist)</label>
+          <label>Existing Gist ID (blank to auto-create)</label>
           <input type="text" class="text-input" id="gh-gist-id" placeholder="Auto-filled on first sync" />
         </div>
       </div>
@@ -134,40 +165,36 @@
       <!-- Supabase Free Cloud Tier Fields -->
       <div id="supabase-fields" style="display:none;flex-direction:column;gap:10px;">
         <div class="sensory-box">
-          Connects directly to any free <strong>Supabase</strong> project (500 MB database + 1 GB bucket for custom 3D mnemonic images).
+          Copy your <strong>Athlete Profile ID</strong> and <strong>Vault Sync Passkey</strong> below onto your phone or laptop and tap <strong>Pull Latest</strong> to share the exact same palaces across devices.
         </div>
         <div class="field-group">
-          <label>Supabase Project URL</label>
-          <input type="text" class="text-input" id="sb-url" placeholder="https://xxxx.supabase.co" />
-        </div>
-        <div class="field-group">
-          <label>Supabase Public Anon Key</label>
-          <input type="password" class="text-input" id="sb-key" placeholder="eyJhbGciOi..." />
-        </div>
-        <div class="field-group">
-          <label>Athlete Profile ID (enter on phone/laptop to share palaces)</label>
+          <label>Athlete Profile ID</label>
           <input type="text" class="text-input" id="sb-profile" value="default_athlete" />
         </div>
         <div class="field-group">
-          <label>Vault Sync Passkey (protects your row via SHA-256 RLS)</label>
+          <label>Vault Sync Passkey (SHA-256 RLS key)</label>
           <input type="text" class="text-input" id="sb-sync-key" placeholder="mp_vault_..." />
         </div>
-        <div class="field-group">
-          <label>Cloud Infrastructure Status</label>
-          <pre class="code-snippet" id="sb-sql"></pre>
-        </div>
+        <details style="font-size:11.5px;color:var(--text-muted);">
+          <summary style="cursor:pointer;">Advanced Project Endpoint &amp; Status</summary>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <input type="text" class="text-input" id="sb-url" placeholder="https://xxxx.supabase.co" />
+            <input type="password" class="text-input" id="sb-key" placeholder="sb_publishable_..." />
+            <pre class="code-snippet" id="sb-sql"></pre>
+          </div>
+        </details>
       </div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding-top:6px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding-top:4px;">
         <div style="display:flex;gap:6px;">
-          <button class="action-btn" id="btn-export-json">⬇ Export Backup</button>
+          <button class="action-btn" id="btn-export-json">⬇ Backup</button>
           <label class="action-btn" style="cursor:pointer;">
-            ⬆ Restore JSON <input type="file" id="inp-import-json" accept="application/json" style="display:none;" />
+            ⬆ Restore <input type="file" id="inp-import-json" accept="application/json" style="display:none;" />
           </label>
         </div>
         <div style="display:flex;gap:6px;">
           <button class="action-btn" id="btn-pull-cloud">☁️ Pull Latest</button>
-          <button class="action-btn primary" id="btn-save-cloud">☁️ Save &amp; Sync Online</button>
+          <button class="action-btn primary" id="btn-save-cloud">✓ Save &amp; Close</button>
         </div>
       </div>
     </div>
@@ -181,7 +208,7 @@
           <div class="panel-kicker">Instant Spatial Auto-Encoder</div>
           <div class="panel-title">Bulk-Map Study List onto 3D Loci</div>
         </div>
-        <button class="action-btn" id="btn-close-bulk">✕</button>
+        <button class="icon-close-btn" id="btn-close-bulk">✕</button>
       </div>
       <div class="field-group">
         <label>Deck Title</label>
@@ -189,9 +216,9 @@
       </div>
       <div class="field-group">
         <label>Paste One Item Per Line (<code>Concept - Definition</code>)</label>
-        <textarea class="textarea-input" id="bulk-lines" style="min-height:170px;" placeholder="Olfactory (I) - Sensory nerve for smell&#10;Optic (II) - Sensory nerve for vision&#10;Oculomotor (III) - Eye movement &amp; pupil constriction..."></textarea>
+        <textarea class="textarea-input" id="bulk-lines" style="min-height:150px;" placeholder="Olfactory (I) - Sensory nerve for smell&#10;Optic (II) - Sensory nerve for vision&#10;Oculomotor (III) - Eye movement &amp; pupil constriction..."></textarea>
       </div>
-      <button class="action-btn primary" id="btn-apply-bulk">✨ Distribute Across Palace &amp; Generate Mnemonics</button>
+      <button class="action-btn primary" id="btn-apply-bulk">✨ Map onto Palace &amp; View Room</button>
     </div>
   </div>
 

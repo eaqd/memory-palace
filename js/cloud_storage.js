@@ -73,7 +73,18 @@ export class CloudStorageManager {
     this.onStatusChange = onStatusChange;
     this.config = this.loadConfig();
     this.syncTimer = null;
+    this.pendingState = null;
+    this.syncKeyHash = "";
+    this.hashReady = this.refreshSyncKeyHash();
     this.status = this.config.provider !== "local" ? "ready" : "local";
+  }
+
+  // The hash is precomputed so the pagehide flush can build its request
+  // synchronously (crypto.subtle is async and would not finish during unload).
+  async refreshSyncKeyHash() {
+    const key = (this.config.supabaseSyncKey || "").trim();
+    this.syncKeyHash = key ? await sha256Hex(key) : "";
+    return this.syncKeyHash;
   }
 
   loadConfig() {
@@ -103,6 +114,7 @@ export class CloudStorageManager {
   saveConfig(partial) {
     this.config = { ...this.config, ...partial };
     localStorage.setItem(CFG_KEY, JSON.stringify(this.config));
+    this.hashReady = this.refreshSyncKeyHash();
     this.emitStatus(this.config.provider === "local" ? "local" : "ready", "Configuration saved");
   }
 
@@ -117,11 +129,22 @@ export class CloudStorageManager {
   }
 
   async loadState(defaultStateFactory) {
+    const cached = await idbGet(STATE_KEY);
+    const hasCached = Boolean(cached && cached.version);
+
     if (this.config.provider !== "local") {
       try {
         this.emitStatus("syncing", "Loading from Supabase Cloud...");
         const remote = await this.pullFromCloud();
         if (remote && remote.version) {
+          // Last-write-wins: edits made offline must not be clobbered by an
+          // older cloud copy on the next launch.
+          const remoteT = Date.parse(remote.updatedAt || 0) || 0;
+          const localT = hasCached ? Date.parse(cached.updatedAt || 0) || 0 : 0;
+          if (hasCached && localT > remoteT) {
+            this.pushToCloud(cached).catch(() => {});
+            return cached;
+          }
           await idbSet(STATE_KEY, remote);
           this.emitStatus("synced", "Supabase Cloud Synced");
           return remote;
@@ -131,8 +154,7 @@ export class CloudStorageManager {
         this.emitStatus("warning", `Offline cache active (${err.message})`);
       }
     }
-    const cached = await idbGet(STATE_KEY);
-    if (cached && cached.version) {
+    if (hasCached) {
       if (this.config.provider === "supabase") {
         // Seed initial state up to cloud non-blockingly
         this.pushToCloud(cached).catch(() => {});
@@ -153,13 +175,50 @@ export class CloudStorageManager {
 
     if (this.config.provider !== "local" && this.config.autoSync) {
       clearTimeout(this.syncTimer);
+      this.pendingState = state;
       this.emitStatus("syncing", "Syncing to Supabase...");
       this.syncTimer = setTimeout(() => {
+        this.syncTimer = null;
+        this.pendingState = null;
         this.pushToCloud(state).catch((err) => {
           this.emitStatus("error", `Cloud sync error: ${err.message}`);
         });
       }, 900);
     }
+  }
+
+  /**
+   * Called on pagehide: if a debounced sync is still waiting, send it now with
+   * keepalive so closing the tab right after an edit doesn't lose the change.
+   */
+  flushPendingSync() {
+    if (!this.syncTimer || !this.pendingState) return;
+    clearTimeout(this.syncTimer);
+    this.syncTimer = null;
+    const state = this.pendingState;
+    this.pendingState = null;
+    if (this.config.provider !== "supabase" || !this.syncKeyHash) return;
+
+    const baseUrl = (this.config.supabaseUrl || DEFAULT_SUPABASE_URL).trim().replace(/\/$/, "");
+    const body = JSON.stringify({
+      id: (this.config.supabaseProfileId || "default_athlete").trim(),
+      sync_key_hash: this.syncKeyHash,
+      payload: state,
+      updated_at: new Date().toISOString(),
+    });
+    try {
+      fetch(`${baseUrl}/rest/v1/memory_palace_states?on_conflict=id`, {
+        method: "POST",
+        // Browsers cap keepalive bodies at 64 KB; larger states fall back to a
+        // normal request, which usually still completes on pagehide.
+        keepalive: body.length < 60000,
+        headers: this.buildSupabaseHeaders({
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates",
+        }),
+        body,
+      });
+    } catch {}
   }
 
   async pushToCloud(state) {
@@ -177,13 +236,23 @@ export class CloudStorageManager {
     this.emitStatus("synced", `Synced online at ${new Date(now).toLocaleTimeString()}`);
   }
 
-  async pullFromCloud() {
-    if (this.config.provider === "gist") {
-      return await this.pullGitHubGist();
-    } else if (this.config.provider === "supabase") {
-      return await this.pullSupabase();
+  /**
+   * @param {object|null} overrides Optional config to try without saving it,
+   *   e.g. a profile ID + passkey pasted from another device.
+   */
+  async pullFromCloud(overrides = null) {
+    const saved = this.config;
+    if (overrides) this.config = { ...saved, ...overrides };
+    try {
+      if (this.config.provider === "gist") {
+        return await this.pullGitHubGist();
+      } else if (this.config.provider === "supabase") {
+        return await this.pullSupabase();
+      }
+      return null;
+    } finally {
+      this.config = saved;
     }
-    return null;
   }
 
   // ---------------------------------------------------------------------------
@@ -213,7 +282,8 @@ export class CloudStorageManager {
     if (!baseUrl) throw new Error("Supabase Project URL required.");
     if (syncKey.length < 8) throw new Error("Vault Sync Key must be at least 8 characters.");
 
-    const syncKeyHash = await sha256Hex(syncKey);
+    await this.hashReady;
+    const syncKeyHash = this.syncKeyHash || (await sha256Hex(syncKey));
 
     const res = await fetch(`${baseUrl}/rest/v1/memory_palace_states?on_conflict=id`, {
       method: "POST",
@@ -312,19 +382,35 @@ export class CloudStorageManager {
     const bucket = (this.config.supabaseBucket || "loci-media").trim();
     const profileId = (this.config.supabaseProfileId || "default_athlete").trim();
 
-    if (this.config.provider === "supabase" && baseUrl) {
-      const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-      const objectPath = `${profileId}/${safeName}`;
-      const uploadUrl = `${baseUrl}/storage/v1/object/${bucket}/${objectPath}`;
-      const res = await fetch(uploadUrl, {
-        method: "POST",
-        headers: this.buildSupabaseHeaders({
-          "Content-Type": file.type || "image/png",
-        }),
-        body: file,
-      });
-      if (res.ok) {
-        return `${baseUrl}/storage/v1/object/public/${bucket}/${objectPath}`;
+    if (this.config.provider === "supabase" && baseUrl && file.size <= 5 * 1024 * 1024) {
+      try {
+        // The storage policy only accepts uploads into a folder whose profile
+        // row already exists with a matching passkey, so make sure it's synced.
+        if (this.pendingState) {
+          clearTimeout(this.syncTimer);
+          this.syncTimer = null;
+          const s = this.pendingState;
+          this.pendingState = null;
+          await this.pushToCloud(s);
+        }
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const objectPath = `${profileId}/${safeName}`;
+        const uploadUrl = `${baseUrl}/storage/v1/object/${bucket}/${objectPath}`;
+        const res = await fetch(uploadUrl, {
+          method: "POST",
+          headers: this.buildSupabaseHeaders({
+            "Content-Type": file.type || "image/png",
+          }),
+          body: file,
+        });
+        if (res.ok) {
+          return `${baseUrl}/storage/v1/object/public/${bucket}/${objectPath}`;
+        }
+        console.warn("Cloud image upload rejected, using inline image:", res.status);
+      } catch (err) {
+        // Network/CORS failure: fall through to the inline data-URL fallback
+        // instead of leaving the upload handler with an unhandled rejection.
+        console.warn("Cloud image upload failed, using inline image:", err);
       }
     }
 
