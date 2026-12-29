@@ -90,6 +90,17 @@ class MemoryPalaceApp {
     this.bindCloudModal();
     this.bindBulkDeckModal();
 
+    const syncTopbarOffset = () => {
+      const tb = document.getElementById("topbar");
+      if (tb) {
+        const bottom = Math.round(tb.getBoundingClientRect().bottom + 10);
+        document.documentElement.style.setProperty("--topbar-offset", `${Math.max(bottom, 64)}px`);
+      }
+    };
+    syncTopbarOffset();
+    new ResizeObserver(syncTopbarOffset).observe(document.getElementById("topbar"));
+    window.addEventListener("resize", syncTopbarOffset);
+
     window.addEventListener("pagehide", () => this.cloud.flushPendingSync());
 
     await this.switchPalace(this.state.activePalaceId || "library");
