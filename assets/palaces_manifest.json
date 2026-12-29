@@ -1,0 +1,1029 @@
+{
+  "version": "1.0.0",
+  "palaces": [
+    {
+      "id": "library",
+      "name": "The Athenaeum Library",
+      "subtitle": "Classical Vaulted Scholar's Hall",
+      "era": "19th-Century Neoclassical",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/library.glb",
+      "bounds": {
+        "minX": -8.1,
+        "maxX": 8.1,
+        "minZ": -6.1,
+        "maxZ": 6.1
+      },
+      "spawn": {
+        "pos": [
+          0.0,
+          1.65,
+          4.8
+        ],
+        "lookAt": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      },
+      "lighting": {
+        "ambientColor": "#ffe9c8",
+        "ambientIntensity": 0.72,
+        "sunColor": "#fff1d6",
+        "sunIntensity": 2.4,
+        "sunPos": [
+          6.0,
+          11.0,
+          4.0
+        ],
+        "skyTop": "#1d2436",
+        "skyBottom": "#3b2c22",
+        "fogColor": "#1c1613",
+        "fogDensity": 0.014,
+        "pointLights": [
+          {
+            "pos": [
+              -4.2,
+              5.1,
+              0.0
+            ],
+            "color": "#ffbe6b",
+            "intensity": 16.0,
+            "distance": 14.0
+          },
+          {
+            "pos": [
+              4.2,
+              5.1,
+              0.0
+            ],
+            "color": "#ffbe6b",
+            "intensity": 16.0,
+            "distance": 14.0
+          },
+          {
+            "pos": [
+              -7.3,
+              0.8,
+              -1.6
+            ],
+            "color": "#ff6a22",
+            "intensity": 10.0,
+            "distance": 7.0
+          },
+          {
+            "pos": [
+              0.0,
+              1.8,
+              -0.2
+            ],
+            "color": "#ffd27d",
+            "intensity": 12.0,
+            "distance": 9.0
+          }
+        ]
+      },
+      "loci": [
+        {
+          "index": 1,
+          "id": "brass_astrolabe",
+          "title": "Brass Astrolabe Pedestal",
+          "position": [
+            -2.2,
+            1.45,
+            5.0
+          ],
+          "cameraPos": [
+            -0.8,
+            1.65,
+            3.0
+          ],
+          "lookAt": [
+            -2.2,
+            1.35,
+            5.0
+          ],
+          "zone": "South Threshold",
+          "sensoryCue": "Cold polished marble & spinning concentric brass rings humming faintly"
+        },
+        {
+          "index": 2,
+          "id": "grandfather_clock",
+          "title": "Pendulum Grandfather Clock",
+          "position": [
+            -7.25,
+            1.6,
+            4.6
+          ],
+          "cameraPos": [
+            -5.2,
+            1.65,
+            3.8
+          ],
+          "lookAt": [
+            -7.6,
+            1.6,
+            4.6
+          ],
+          "zone": "South-West Alcove",
+          "sensoryCue": "Deep resonant tick-tock & swinging golden brass pendulum"
+        },
+        {
+          "index": 3,
+          "id": "terrestrial_globe",
+          "title": "Navigator's Terrestrial Globe",
+          "position": [
+            -6.8,
+            1.15,
+            1.5
+          ],
+          "cameraPos": [
+            -4.4,
+            1.62,
+            1.4
+          ],
+          "lookAt": [
+            -6.8,
+            1.1,
+            1.5
+          ],
+          "zone": "West Cartography Bay",
+          "sensoryCue": "Spinning lacquered ocean sphere tilted in a heavy brass meridian"
+        },
+        {
+          "index": 4,
+          "id": "stone_fireplace",
+          "title": "Stone Hearth & Marble Bust",
+          "position": [
+            -7.5,
+            1.4,
+            -1.6
+          ],
+          "cameraPos": [
+            -4.8,
+            1.65,
+            -1.6
+          ],
+          "lookAt": [
+            -7.9,
+            1.45,
+            -1.6
+          ],
+          "zone": "West Hearth",
+          "sensoryCue": "Crackling orange embers radiating heat beneath a stern white marble bust"
+        },
+        {
+          "index": 5,
+          "id": "emerald_wingchair",
+          "title": "Emerald Wingchair & Amber Lamp",
+          "position": [
+            -6.15,
+            1.05,
+            -4.6
+          ],
+          "cameraPos": [
+            -4.2,
+            1.62,
+            -3.1
+          ],
+          "lookAt": [
+            -6.2,
+            1.05,
+            -4.7
+          ],
+          "zone": "North-West Reading Nook",
+          "sensoryCue": "Plush emerald velvet upholstery bathed in warm amber stained-glass light"
+        },
+        {
+          "index": 6,
+          "id": "curio_vitrine",
+          "title": "Naturalist's Crystal Vitrine",
+          "position": [
+            -3.1,
+            1.35,
+            -5.5
+          ],
+          "cameraPos": [
+            -3.0,
+            1.65,
+            -3.3
+          ],
+          "lookAt": [
+            -3.1,
+            1.35,
+            -5.8
+          ],
+          "zone": "North Specimen Gallery",
+          "sensoryCue": "Electric cyan quartz crystals glowing behind polished museum glass"
+        },
+        {
+          "index": 7,
+          "id": "illuminated_lectern",
+          "title": "Illuminated Codex Lectern",
+          "position": [
+            0.0,
+            1.35,
+            -4.95
+          ],
+          "cameraPos": [
+            0.0,
+            1.68,
+            -2.8
+          ],
+          "lookAt": [
+            0.0,
+            1.25,
+            -5.2
+          ],
+          "zone": "North Sanctuary Apse",
+          "sensoryCue": "Crisp vellum parchment & beeswax candles flanking a gilded open manuscript"
+        },
+        {
+          "index": 8,
+          "id": "library_ladder",
+          "title": "Rolling Brass Library Ladder",
+          "position": [
+            3.6,
+            1.65,
+            -5.1
+          ],
+          "cameraPos": [
+            3.4,
+            1.7,
+            -3.0
+          ],
+          "lookAt": [
+            3.6,
+            1.85,
+            -5.6
+          ],
+          "zone": "North-East Stacks",
+          "sensoryCue": "Rattling brass rollers & steep walnut rungs reaching high rare folios"
+        },
+        {
+          "index": 9,
+          "id": "alchemist_desk",
+          "title": "Alchemist's Desk & Brass Scale",
+          "position": [
+            6.3,
+            1.05,
+            -3.8
+          ],
+          "cameraPos": [
+            4.2,
+            1.65,
+            -2.5
+          ],
+          "lookAt": [
+            6.3,
+            0.95,
+            -4.1
+          ],
+          "zone": "North-East Study",
+          "sensoryCue": "Delicate twin brass balance pans tipping beside a glowing banker's lamp"
+        },
+        {
+          "index": 10,
+          "id": "stained_glass_bay",
+          "title": "Stained-Glass Window Seat",
+          "position": [
+            7.65,
+            1.25,
+            -0.6
+          ],
+          "cameraPos": [
+            5.0,
+            1.65,
+            -0.6
+          ],
+          "lookAt": [
+            7.9,
+            1.75,
+            -0.6
+          ],
+          "zone": "East Lancet Bay",
+          "sensoryCue": "Warm jewel-toned amber sunbeams streaming onto cognac leather cushions"
+        },
+        {
+          "index": 11,
+          "id": "obsidian_chess",
+          "title": "Obsidian & Gold Chess Table",
+          "position": [
+            6.1,
+            0.95,
+            3.8
+          ],
+          "cameraPos": [
+            4.0,
+            1.58,
+            2.7
+          ],
+          "lookAt": [
+            6.1,
+            0.85,
+            3.8
+          ],
+          "zone": "South-East Strategy Corner",
+          "sensoryCue": "Heavy gold and black marble kings clacking on an octagonal chessboard"
+        },
+        {
+          "index": 12,
+          "id": "celestial_orrery",
+          "title": "Central Celestial Orrery",
+          "position": [
+            0.0,
+            1.4,
+            -0.2
+          ],
+          "cameraPos": [
+            0.0,
+            1.72,
+            2.7
+          ],
+          "lookAt": [
+            0.0,
+            1.25,
+            -0.2
+          ],
+          "zone": "Central Rotunda",
+          "sensoryCue": "Radiant golden sun & orbiting planets rotating under the central skylight"
+        }
+      ]
+    },
+    {
+      "id": "courtyard",
+      "name": "Villa Simonides",
+      "subtitle": "Roman Sunlit Peristyle Courtyard",
+      "era": "Classical Antiquity (500 BCE \u2013 79 CE)",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/courtyard.glb",
+      "bounds": {
+        "minX": -8.9,
+        "maxX": 8.9,
+        "minZ": -6.9,
+        "maxZ": 6.9
+      },
+      "spawn": {
+        "pos": [
+          0.0,
+          1.65,
+          5.5
+        ],
+        "lookAt": [
+          0.0,
+          1.4,
+          0.0
+        ]
+      },
+      "lighting": {
+        "ambientColor": "#e8f0ff",
+        "ambientIntensity": 0.95,
+        "sunColor": "#fff4dc",
+        "sunIntensity": 3.2,
+        "sunPos": [
+          8.0,
+          15.0,
+          6.0
+        ],
+        "skyTop": "#2864a8",
+        "skyBottom": "#d8c39e",
+        "fogColor": "#c9bfa8",
+        "fogDensity": 0.008,
+        "pointLights": [
+          {
+            "pos": [
+              0.0,
+              1.7,
+              -5.6
+            ],
+            "color": "#ff7b29",
+            "intensity": 10.0,
+            "distance": 7.5
+          },
+          {
+            "pos": [
+              0.0,
+              1.2,
+              0.0
+            ],
+            "color": "#45d9e8",
+            "intensity": 8.0,
+            "distance": 8.0
+          }
+        ]
+      },
+      "loci": [
+        {
+          "index": 1,
+          "id": "bronze_portal",
+          "title": "Bronze Lion Portal",
+          "position": [
+            -2.0,
+            1.55,
+            6.6
+          ],
+          "cameraPos": [
+            -1.8,
+            1.65,
+            4.4
+          ],
+          "lookAt": [
+            -2.0,
+            1.65,
+            7.25
+          ],
+          "zone": "South Vestibule",
+          "sensoryCue": "Heavy sun-warmed bronze doors & ringing brass lion-ring knockers"
+        },
+        {
+          "index": 2,
+          "id": "amphora_rack",
+          "title": "Terracotta Wine Amphorae",
+          "position": [
+            -7.7,
+            1.0,
+            5.5
+          ],
+          "cameraPos": [
+            -5.8,
+            1.6,
+            4.6
+          ],
+          "lookAt": [
+            -8.0,
+            0.85,
+            5.8
+          ],
+          "zone": "South-West Cellar Nook",
+          "sensoryCue": "Rough red terracotta jars smelling of spiced Falernian wine & olive oil"
+        },
+        {
+          "index": 3,
+          "id": "sundial_plinth",
+          "title": "Hellenistic Sundial Plinth",
+          "position": [
+            -4.4,
+            1.25,
+            2.3
+          ],
+          "cameraPos": [
+            -2.3,
+            1.62,
+            2.2
+          ],
+          "lookAt": [
+            -4.4,
+            1.05,
+            2.3
+          ],
+          "zone": "West Sun Edge",
+          "sensoryCue": "Sharp bronze gnomon casting a razor shadow across engraved Roman numerals"
+        },
+        {
+          "index": 4,
+          "id": "exedra_bench",
+          "title": "Carved Marble Exedra Bench",
+          "position": [
+            -7.9,
+            0.85,
+            -1.2
+          ],
+          "cameraPos": [
+            -5.9,
+            1.58,
+            -1.2
+          ],
+          "lookAt": [
+            -8.2,
+            0.65,
+            -1.2
+          ],
+          "zone": "West Shaded Colonnade",
+          "sensoryCue": "Cool white Carrara marble bench with a crimson silk bolster in deep shade"
+        },
+        {
+          "index": 5,
+          "id": "cypress_urns",
+          "title": "Twin Mediterranean Cypress Urns",
+          "position": [
+            -7.1,
+            1.55,
+            -5.2
+          ],
+          "cameraPos": [
+            -5.2,
+            1.65,
+            -4.2
+          ],
+          "lookAt": [
+            -7.4,
+            1.5,
+            -5.5
+          ],
+          "zone": "North-West Garden Corner",
+          "sensoryCue": "Fragrant crushed pine & bay laurel needles rustling in breeze"
+        },
+        {
+          "index": 6,
+          "id": "apollo_statue",
+          "title": "Apollonian Marble Statue Niche",
+          "position": [
+            -3.4,
+            1.65,
+            -6.65
+          ],
+          "cameraPos": [
+            -3.3,
+            1.68,
+            -4.6
+          ],
+          "lookAt": [
+            -3.4,
+            1.55,
+            -6.95
+          ],
+          "zone": "North Alcove",
+          "sensoryCue": "Chiseled white marble philosopher framed against deep Pompeian red plaster"
+        },
+        {
+          "index": 7,
+          "id": "fire_brazier",
+          "title": "Sacred Bronze Tripod Brazier",
+          "position": [
+            0.0,
+            1.25,
+            -5.6
+          ],
+          "cameraPos": [
+            0.0,
+            1.62,
+            -3.2
+          ],
+          "lookAt": [
+            0.0,
+            1.1,
+            -5.6
+          ],
+          "zone": "North Sanctuary Portico",
+          "sensoryCue": "Crackling incense & glowing embers rising from a blackened bronze tripod"
+        },
+        {
+          "index": 8,
+          "id": "mosaic_medallion",
+          "title": "Roman Mosaic Floor Medallion",
+          "position": [
+            3.6,
+            0.35,
+            -5.6
+          ],
+          "cameraPos": [
+            3.4,
+            1.65,
+            -3.2
+          ],
+          "lookAt": [
+            3.6,
+            0.1,
+            -5.6
+          ],
+          "zone": "North-East Pavement",
+          "sensoryCue": "Thousands of tiny tesserae tiles clicking underfoot in a crimson-and-gold star"
+        },
+        {
+          "index": 9,
+          "id": "scroll_armarium",
+          "title": "Pompeian Fresco & Scroll Rack",
+          "position": [
+            8.35,
+            1.25,
+            -3.4
+          ],
+          "cameraPos": [
+            6.2,
+            1.65,
+            -3.4
+          ],
+          "lookAt": [
+            8.8,
+            1.25,
+            -3.4
+          ],
+          "zone": "East Scriptorium Wall",
+          "sensoryCue": "Dry papyrus scrolls sealed with red wax stacked in cedar pigeonholes"
+        },
+        {
+          "index": 10,
+          "id": "wall_fountain",
+          "title": "Lion-Spout Marble Fountain",
+          "position": [
+            8.6,
+            1.05,
+            0.5
+          ],
+          "cameraPos": [
+            6.2,
+            1.6,
+            0.5
+          ],
+          "lookAt": [
+            8.8,
+            1.0,
+            0.5
+          ],
+          "zone": "East Colonnade",
+          "sensoryCue": "Cold splashing spring water pouring from a green-patina bronze lion spout"
+        },
+        {
+          "index": 11,
+          "id": "senator_rostrum",
+          "title": "Senator's Rostrum & Wax Tablet",
+          "position": [
+            7.2,
+            1.28,
+            5.2
+          ],
+          "cameraPos": [
+            5.0,
+            1.65,
+            3.9
+          ],
+          "lookAt": [
+            7.2,
+            1.1,
+            5.2
+          ],
+          "zone": "South-East Oratory Corner",
+          "sensoryCue": "Engraved rhetoric podium holding a dark beeswax tablet and sharp bronze stylus"
+        },
+        {
+          "index": 12,
+          "id": "impluvium_pool",
+          "title": "Turquoise Impluvium & Obelisk",
+          "position": [
+            0.0,
+            1.55,
+            -0.0
+          ],
+          "cameraPos": [
+            0.0,
+            1.72,
+            3.4
+          ],
+          "lookAt": [
+            0.0,
+            1.2,
+            -0.0
+          ],
+          "zone": "Central Open Atrium",
+          "sensoryCue": "Shimmering turquoise sunlit water surrounding a white marble obelisk"
+        }
+      ]
+    },
+    {
+      "id": "penthouse",
+      "name": "Skyline Penthouse",
+      "subtitle": "Modern Twilight Architectural Loft",
+      "era": "21st-Century Minimalist Gallery",
+      "glb": "https://fnmqnwarwggcmxdxodku.supabase.co/storage/v1/object/public/palace-models/penthouse.glb",
+      "bounds": {
+        "minX": -8.1,
+        "maxX": 8.1,
+        "minZ": -6.1,
+        "maxZ": 6.1
+      },
+      "spawn": {
+        "pos": [
+          0.0,
+          1.65,
+          4.8
+        ],
+        "lookAt": [
+          0.0,
+          1.5,
+          -1.0
+        ]
+      },
+      "lighting": {
+        "ambientColor": "#b8c7eb",
+        "ambientIntensity": 0.68,
+        "sunColor": "#88aaff",
+        "sunIntensity": 1.6,
+        "sunPos": [
+          -4.0,
+          9.0,
+          -8.0
+        ],
+        "skyTop": "#090d1c",
+        "skyBottom": "#1e2742",
+        "fogColor": "#0d1222",
+        "fogDensity": 0.012,
+        "pointLights": [
+          {
+            "pos": [
+              0.0,
+              4.6,
+              -0.3
+            ],
+            "color": "#ffcf87",
+            "intensity": 16.0,
+            "distance": 12.0
+          },
+          {
+            "pos": [
+              -5.8,
+              2.4,
+              1.3
+            ],
+            "color": "#ffc67a",
+            "intensity": 12.0,
+            "distance": 10.0
+          },
+          {
+            "pos": [
+              4.2,
+              3.8,
+              -3.8
+            ],
+            "color": "#ffd194",
+            "intensity": 12.0,
+            "distance": 11.0
+          },
+          {
+            "pos": [
+              7.2,
+              1.2,
+              -1.8
+            ],
+            "color": "#ff7029",
+            "intensity": 9.0,
+            "distance": 7.0
+          }
+        ]
+      },
+      "loci": [
+        {
+          "index": 1,
+          "id": "halo_console",
+          "title": "Pivot Entry & Glowing Halo Console",
+          "position": [
+            -2.3,
+            1.25,
+            5.6
+          ],
+          "cameraPos": [
+            -2.1,
+            1.65,
+            3.5
+          ],
+          "lookAt": [
+            -2.4,
+            1.25,
+            5.9
+          ],
+          "zone": "South Foyer",
+          "sensoryCue": "Floating black marble console crowned by a warm golden LED halo ring"
+        },
+        {
+          "index": 2,
+          "id": "origami_sculpture",
+          "title": "Faceted Steel Sculpture Plinth",
+          "position": [
+            -7.2,
+            1.35,
+            4.9
+          ],
+          "cameraPos": [
+            -4.9,
+            1.65,
+            3.8
+          ],
+          "lookAt": [
+            -7.2,
+            1.3,
+            4.9
+          ],
+          "zone": "South-West Gallery",
+          "sensoryCue": "Mirror-sharp brushed steel & brass geometric blades catching cove lights"
+        },
+        {
+          "index": 3,
+          "id": "waterfall_island",
+          "title": "Nero Marble Waterfall Island",
+          "position": [
+            -5.3,
+            1.05,
+            1.3
+          ],
+          "cameraPos": [
+            -3.1,
+            1.65,
+            1.3
+          ],
+          "lookAt": [
+            -5.8,
+            1.05,
+            1.3
+          ],
+          "zone": "West Culinary Bar",
+          "sensoryCue": "Cold veined black marble slab & rich espresso aroma over cognac barstools"
+        },
+        {
+          "index": 4,
+          "id": "wine_vitrine",
+          "title": "Backlit Sommelier Wine Vitrine",
+          "position": [
+            -7.65,
+            1.35,
+            -2.4
+          ],
+          "cameraPos": [
+            -5.5,
+            1.65,
+            -2.4
+          ],
+          "lookAt": [
+            -8.0,
+            1.3,
+            -2.4
+          ],
+          "zone": "West Cellar Wall",
+          "sensoryCue": "Chilled dark-green vintage bottles silhouetted against warm golden backlighting"
+        },
+        {
+          "index": 5,
+          "id": "walnut_dining",
+          "title": "Walnut Dining Slab & Halo Rings",
+          "position": [
+            -4.6,
+            1.1,
+            -4.1
+          ],
+          "cameraPos": [
+            -3.6,
+            1.65,
+            -2.0
+          ],
+          "lookAt": [
+            -4.6,
+            1.15,
+            -4.4
+          ],
+          "zone": "North-West Skyline Dining",
+          "sensoryCue": "Satin-oiled walnut slab reflecting twin suspended rings of light"
+        },
+        {
+          "index": 6,
+          "id": "skyline_telescope",
+          "title": "Brass Observatory Telescope",
+          "position": [
+            -0.6,
+            1.42,
+            -5.1
+          ],
+          "cameraPos": [
+            -0.6,
+            1.65,
+            -3.0
+          ],
+          "lookAt": [
+            -0.6,
+            1.45,
+            -5.5
+          ],
+          "zone": "North Panorama Glass",
+          "sensoryCue": "Polished brass refractor aimed directly at glittering twilight skyscrapers"
+        },
+        {
+          "index": 7,
+          "id": "boucle_lounge",
+          "title": "Boucl\u00e9 Lounge & Travertine Drum",
+          "position": [
+            4.5,
+            0.65,
+            -4.1
+          ],
+          "cameraPos": [
+            2.4,
+            1.6,
+            -1.8
+          ],
+          "lookAt": [
+            4.4,
+            0.5,
+            -4.4
+          ],
+          "zone": "North-East Skyline Lounge",
+          "sensoryCue": "Textured cream boucl\u00e9 cushions curving around a low porous travertine drum"
+        },
+        {
+          "index": 8,
+          "id": "suspended_hearth",
+          "title": "Suspended Linear Ribbon Hearth",
+          "position": [
+            7.1,
+            0.95,
+            -1.8
+          ],
+          "cameraPos": [
+            4.8,
+            1.62,
+            -1.8
+          ],
+          "lookAt": [
+            7.4,
+            1.0,
+            -1.8
+          ],
+          "zone": "East Horizon Hearth",
+          "sensoryCue": "Dancing ribbon of orange bio-flame floating beneath a matte-black flue"
+        },
+        {
+          "index": 9,
+          "id": "rothko_triptych",
+          "title": "Museum-Lit Gallery Triptych",
+          "position": [
+            7.95,
+            1.85,
+            2.2
+          ],
+          "cameraPos": [
+            5.5,
+            1.68,
+            2.2
+          ],
+          "lookAt": [
+            8.5,
+            2.0,
+            2.2
+          ],
+          "zone": "East Art Wall",
+          "sensoryCue": "Three towering crimson, ochre, and indigo canvases under warm brass picture lights"
+        },
+        {
+          "index": 10,
+          "id": "architect_desk",
+          "title": "Architect's Dual-Screen Studio Desk",
+          "position": [
+            6.3,
+            1.1,
+            4.75
+          ],
+          "cameraPos": [
+            4.8,
+            1.65,
+            2.8
+          ],
+          "lookAt": [
+            6.3,
+            1.05,
+            5.0
+          ],
+          "zone": "South-East Studio",
+          "sensoryCue": "Crisp cyan CAD blueprints glowing across dual angled ultrawide monitors"
+        },
+        {
+          "index": 11,
+          "id": "grand_piano",
+          "title": "Ebony Concert Grand Piano",
+          "position": [
+            2.1,
+            1.15,
+            4.0
+          ],
+          "cameraPos": [
+            2.1,
+            1.65,
+            2.0
+          ],
+          "lookAt": [
+            2.1,
+            1.05,
+            4.6
+          ],
+          "zone": "South Music Salon",
+          "sensoryCue": "Mirror-black grand piano lid propped open over gleaming golden harp strings"
+        },
+        {
+          "index": 12,
+          "id": "zen_bonsai",
+          "title": "Zen Oculus Atrium & Ancient Bonsai",
+          "position": [
+            0.0,
+            1.25,
+            -0.3
+          ],
+          "cameraPos": [
+            0.0,
+            1.68,
+            2.5
+          ],
+          "lookAt": [
+            0.0,
+            1.05,
+            -0.3
+          ],
+          "zone": "Central Zen Oculus",
+          "sensoryCue": "Sculpted ancient bonsai cloud-pads poised over raked white river stones"
+        }
+      ]
+    }
+  ]
+}

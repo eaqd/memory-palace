@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectura Memoriae — 3D Blender + Three.js Memory Palaces & Loci Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Zero local node_modules: CDN ES Module Import Map for Three.js 0.170.0 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Three.js WebGL PBR Canvas -->
+  <div id="viewport"></div>
+  <div class="crosshair" id="crosshair"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Top Architectural Command Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🏛</div>
+      <div>
+        <div class="brand-title">Architectura Memoriae</div>
+        <div class="brand-sub" id="brand-sub">Loading Blender PBR Memory Palace...</div>
+      </div>
+    </div>
+
+    <!-- 3 Blender Palaces Switcher -->
+    <nav class="palace-tabs" id="palace-tabs"></nav>
+
+    <!-- Method of Loci Cognitive Training Modes -->
+    <nav class="mode-tabs">
+      <button class="tab-btn active" data-mode="encode">1. Explore &amp; Encode</button>
+      <button class="tab-btn" data-mode="route_drill">2. Route Drill</button>
+      <button class="tab-btn" data-mode="recall">3. Active Recall (SM-2)</button>
+      <button class="tab-btn" data-mode="speed_athlete">4. Speed Athlete</button>
+    </nav>
+
+    <!-- Navigation & Free Online Cloud Storage -->
+    <div class="top-actions">
+      <button class="action-btn" id="btn-tour">▶ Auto-Walk</button>
+      <button class="action-btn" id="btn-fp">🚶 Walk (F)</button>
+      <button class="action-btn" id="btn-add-locus">+ Locus Pin</button>
+      <button class="cloud-pill" id="btn-cloud">✓ SUPABASE Cloud Synced</button>
+    </div>
+  </header>
+
+  <!-- Left Loci Route & Spaced Repetition Sidebar -->
+  <aside class="left-sidebar">
+    <div class="deck-bar">
+      <label id="active-deck-title">Active Memory Deck</label>
+      <select class="select-input" id="deck-select">
+        <option value="">Switch or Import Study Deck...</option>
+        <option value="neuroscience">🧠 Neuroscience of Memory (12 Loci)</option>
+        <option value="rhetoric_roman">🏛 Cicero's Oratory &amp; PAO (12 Loci)</option>
+        <option value="trading_discipline">📈 Price Action &amp; Risk Protocol (12 Loci)</option>
+        <option value="__import__">📋 Paste / Bulk-Import Custom List...</option>
+        <option value="__blank__">✨ Clear Palace for Custom Encoding</option>
+      </select>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-mastered">0/12</div>
+        <div class="stat-lbl">Mastered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-due">12</div>
+        <div class="stat-lbl">Due Now</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-acc">100%</div>
+        <div class="stat-lbl">Recall Acc</div>
+      </div>
+    </div>
+
+    <div class="loci-list" id="loci-list"></div>
+  </aside>
+
+  <!-- Right Method of Loci Studio / Recall Arena -->
+  <section class="right-panel" id="right-panel"></section>
+
+  <!-- Live 2D Architectural Route Minimap -->
+  <div class="minimap-wrap">
+    <div class="minimap-label">Spatial Radar</div>
+    <canvas id="minimap" width="180" height="140"></canvas>
+  </div>
+
+  <div class="hud-hint">
+    <strong>Controls:</strong> Drag to Orbit • Scroll to Zoom • Click any 3D Locus to Fly • <strong>WASD / Arrows</strong> to Move • <strong>F</strong> First-Person Walk
+  </div>
+
+  <!-- Free Online Cloud Storage Sync Modal -->
+  <div class="modal-backdrop" id="cloud-modal">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">Zero Local Disk Bloat • Multi-Device Persistence</div>
+          <div class="panel-title">Free Online Cloud Storage Sync</div>
+        </div>
+        <button class="action-btn" id="btn-close-cloud">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label>Select Free Online Storage Provider</label>
+        <select class="select-input" id="cloud-provider">
+          <option value="supabase">Supabase Free Tier — Connected (fnmqnwarwggcmxdxodku)</option>
+          <option value="gist">GitHub Gist — Free Private Cloud JSON Storage</option>
+          <option value="local">Browser IndexedDB Cache Only</option>
+        </select>
+      </div>
+
+      <!-- GitHub Gist Free Private Cloud Fields -->
+      <div id="gist-fields" style="display:none;flex-direction:column;gap:10px;">
+        <div class="sensory-box">
+          Stores all 3 palaces, custom 3D loci pins, mnemonics, and SM-2 schedules in a <strong>private GitHub Gist</strong> on your GitHub account (100% free, versioned, zero server needed).
+        </div>
+        <div class="field-group">
+          <label>GitHub Personal Access Token (with <code>gist</code> scope)</label>
+          <input type="password" class="text-input" id="gh-token" placeholder="ghp_... or github_pat_..." />
+        </div>
+        <div class="field-group">
+          <label>Existing Gist ID (leave blank to auto-create private Gist)</label>
+          <input type="text" class="text-input" id="gh-gist-id" placeholder="Auto-filled on first sync" />
+        </div>
+      </div>
+
+      <!-- Supabase Free Cloud Tier Fields -->
+      <div id="supabase-fields" style="display:none;flex-direction:column;gap:10px;">
+        <div class="sensory-box">
+          Connects directly to any free <strong>Supabase</strong> project (500 MB database + 1 GB bucket for custom 3D mnemonic images).
+        </div>
+        <div class="field-group">
+          <label>Supabase Project URL</label>
+          <input type="text" class="text-input" id="sb-url" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="field-group">
+          <label>Supabase Public Anon Key</label>
+          <input type="password" class="text-input" id="sb-key" placeholder="eyJhbGciOi..." />
+        </div>
+        <div class="field-group">
+          <label>Athlete Profile ID (enter on phone/laptop to share palaces)</label>
+          <input type="text" class="text-input" id="sb-profile" value="default_athlete" />
+        </div>
+        <div class="field-group">
+          <label>Vault Sync Passkey (protects your row via SHA-256 RLS)</label>
+          <input type="text" class="text-input" id="sb-sync-key" placeholder="mp_vault_..." />
+        </div>
+        <div class="field-group">
+          <label>Cloud Infrastructure Status</label>
+          <pre class="code-snippet" id="sb-sql"></pre>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding-top:6px;">
+        <div style="display:flex;gap:6px;">
+          <button class="action-btn" id="btn-export-json">⬇ Export Backup</button>
+          <label class="action-btn" style="cursor:pointer;">
+            ⬆ Restore JSON <input type="file" id="inp-import-json" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="action-btn" id="btn-pull-cloud">☁️ Pull Latest</button>
+          <button class="action-btn primary" id="btn-save-cloud">☁️ Save &amp; Sync Online</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Study List -> 3D Loci Importer Modal -->
+  <div class="modal-backdrop" id="bulk-modal">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div>
+          <div class="panel-kicker">Instant Spatial Auto-Encoder</div>
+          <div class="panel-title">Bulk-Map Study List onto 3D Loci</div>
+        </div>
+        <button class="action-btn" id="btn-close-bulk">✕</button>
+      </div>
+      <div class="field-group">
+        <label>Deck Title</label>
+        <input class="text-input" id="bulk-name" placeholder="e.g. Cranial Nerves, Spanish Vocab, Speech Outline..." />
+      </div>
+      <div class="field-group">
+        <label>Paste One Item Per Line (<code>Concept - Definition</code>)</label>
+        <textarea class="textarea-input" id="bulk-lines" style="min-height:170px;" placeholder="Olfactory (I) - Sensory nerve for smell&#10;Optic (II) - Sensory nerve for vision&#10;Oculomotor (III) - Eye movement &amp; pupil constriction..."></textarea>
+      </div>
+      <button class="action-btn primary" id="btn-apply-bulk">✨ Distribute Across Palace &amp; Generate Mnemonics</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
